@@ -40,15 +40,15 @@ def notes(type, root):
     notes = []
     notes.append(root)
     for interval in type.intervals():
-        notes.append(note(interval, root))
+        notes.append(transpose(interval, root))
     return notes
 
 
 def transpose(interval, root):
-    name = root.getRoot()
-    index = (name.getIndex() + interval.getDiatonicSteps()) % 7
+    name = root.root()
+    index = (name.index() + interval.steps()) % 7
     new_name = NoteName.notes[index]
-    root_value = root.enharmonic_value(root)
+    root_value = root.enharmonic_value()
     new_note_base_value = Note(new_name, 0).enharmonic_value()
     if new_note_base_value < root_value:
         new_note_base_value = new_note_base_value + 12

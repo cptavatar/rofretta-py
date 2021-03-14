@@ -1,5 +1,3 @@
-import pytest
-
 import core.notes as notes
 import core.NoteName as NoteName
 from core.Note import Note
@@ -22,16 +20,16 @@ class TestNotes(BaseTest):
 
     def test_notes(self):
         root = Note(NoteName.A, 0)
-        notes = notes.notes(ChordType.MAJOR, root)
-        self.assertEquals(3, notes.size())
-        self.assert_note(notes.get(0), NoteName.A, 0)
-        self.assert_note(notes.get(1), NoteName.C, 1)
-        self.assert_note(notes.get(2), NoteName.E, 0)
+        results = notes.notes(ChordType.MAJOR, root)
+        assert 3 == len(results)
+        self.assert_note(results[0],NoteName.A, 0)
+        self.assert_note(results[1], NoteName.C, 1)
+        self.assert_note(results[2], NoteName.E, 0)
 
         root = Note(NoteName.D, -1)
-        notes = notes.notes(ChordType.DIMINISHED_SEVEN, root)
-        assert 4 == len(notes.size())
-        self.assert_note(notes.get(0), NoteName.D, -1)
-        self.assert_note(notes.get(1), NoteName.F, -1)
-        self.assert_note(notes.get(2), NoteName.A, -2)
-        self.assert_note(notes.get(3), NoteName.C, -2)
+        results = notes.notes(ChordType.DIMINISHED_SEVEN, root)
+        assert 4 == len(results)
+        self.assert_note(results[0], NoteName.D, -1)
+        self.assert_note(results[1], NoteName.F, -1)
+        self.assert_note(results[2], NoteName.A, -2)
+        self.assert_note(results[3], NoteName.C, -2)

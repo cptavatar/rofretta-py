@@ -50,3 +50,12 @@ class Note(object):
             retval = retval + "b"
             modifier += 1
         return retval
+
+    def __eq__(self, other):
+        if isinstance(other, self.__class__):
+            return self._root == other.root() and self._modifier == other.modifier() and self._offset == other.offset()
+        else:
+            return False
+
+    def __ne__(self, other):
+        return not self.__eq__(other)

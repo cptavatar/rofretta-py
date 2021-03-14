@@ -2,7 +2,6 @@ from core.Interval import *
 
 
 class ChordType():
-
     def __init__(self, name, short_name, intervals):
         self._name = name
         self._short_name = short_name
