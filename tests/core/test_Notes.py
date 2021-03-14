@@ -2,6 +2,7 @@ import core.notes as notes
 import core.NoteName as NoteName
 from core.Note import Note
 import core.ChordType as ChordType
+import core.Interval as Interval
 
 from BaseTest import BaseTest
 
@@ -33,3 +34,13 @@ class TestNotes(BaseTest):
         self.assert_note(results[1], NoteName.F, -1)
         self.assert_note(results[2], NoteName.A, -2)
         self.assert_note(results[3], NoteName.C, -2)
+
+    def test_interval_between(self):
+        start = Note(NoteName.A, 0)
+        end = Note(NoteName.E, 0)
+        assert Interval.PERFECT_FIFTH == notes.interval_between(start, end)
+
+        start = Note(NoteName.E, 0)
+        end = Note(NoteName.G, 1)
+        assert Interval.MAJOR_THIRD, notes.interval_between(start, end)
+

@@ -1,21 +1,23 @@
-class VoicingFileParser():
-    public
-    static
-    List < Voicing > parseFile(String
-    file) {
-        List < Voicing > voicings = Collections.EMPTY_LIST;
+import logging
+logger = logging.getLogger(__name__)
+import VoicingParser
 
-    try (Stream < String > lines = Files.lines(Paths.get(file), Charset.defaultCharset())) {
-    voicings = lines.map(VoicingParser::
-        trimAndFilterComments)
-    .map(VoicingParser.createParser(Instrument.GUITAR_STANDARD))
-        .filter(Optional::isPresent)
-    .map(Optional::get)
-    .collect(Collectors.toList());
-    } catch(IOException
-    ex) {
+def parseFile(file):
+    voicings = []
+
+    try:
+        f = open(file, "r")
+        parser = VoicingParser.createParser(Instrument.GUITAR_STANDARD)
+        for line in f:
+            line = VoicingParser.trimAndFilterComments(line)
+            if line is not None:
+                voicing = parser(line)
+                if voicing is not None:
+                    voicings.append(voicing)
+
+    except Exception as ex:
         logger.error("Error processing voicing file", ex);
-    }
+
 
     return voicings;
 

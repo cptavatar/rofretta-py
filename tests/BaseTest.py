@@ -5,5 +5,5 @@ class BaseTest():
 
     def assert_note_names(self, notes, names):
         assert len(notes) == len(names)
-        for i in range(len(notes) - 1):
+        for i in range(len(notes)):
             assert str(notes[i]) == names[i]

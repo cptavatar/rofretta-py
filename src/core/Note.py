@@ -28,18 +28,6 @@ class Note(object):
             calculated_value = calculated_value - 12
         return calculated_value
 
-    def interval_between(self, end):
-        """ generated source for method intervalBetween """
-        if self.is_disabled() or end.is_disabled():
-            raise Exception("Cannot determine interval of disable note")
-        start_offset = self.offset()
-        if start_offset > 11:
-            start_offset = start_offset - 12
-        end_offset = end.offset()
-        if start_offset > end_offset:
-            end_offset = end_offset + 12
-        return end_offset - start_offset
-
     def __str__(self):
         retval = self._root.name()
         modifier = self._modifier

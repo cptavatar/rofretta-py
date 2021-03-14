@@ -53,10 +53,10 @@ intervals = [
     AUGMENTED_NINTH, MINOR_TENTH, MAJOR_TENTH, PERFECT_ELEVENTH, AUGMENTED_ELEVENTH,
     PERFECT_TWELFTH, MINOR_THIRTEENTH, MAJOR_THIRTHEENTH]
 
-intervals_by_size = {}
+by_size = {}
 
 for interval in intervals:
-    intervals_by_size[interval.offset()] = interval
+    by_size[interval.offset()] = interval
 
-intervals_by_size[9] = MAJOR_SIXTH
-intervals_by_size[15] = MINOR_TENTH
+by_size[9] = MAJOR_SIXTH
+by_size[15] = MINOR_TENTH
