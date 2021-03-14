@@ -1,0 +1,41 @@
+MAJOR("Major", Arrays.asList(MAJOR_SECOND, MAJOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MAJOR_SIXTH, MAJOR_SEVENTH)),
+DORIAN("Dorian", Arrays.asList(MAJOR_SECOND, MINOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MAJOR_SIXTH, MINOR_SEVENTH)),
+PHRYGIAN("Phrygian",
+         Arrays.asList(MINOR_SECOND, MINOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MINOR_SIXTH, MINOR_SEVENTH)),
+LYDIAN("Lydain", Arrays.asList(MAJOR_SECOND, MAJOR_THIRD, AUGMENTED_FOURTH, PERFECT_FIFTH, MAJOR_SIXTH, MAJOR_SEVENTH)),
+MIXOLYDIAN("Mixolydian",
+           Arrays.asList(MAJOR_SECOND, MAJOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MAJOR_SIXTH, MINOR_SEVENTH)),
+MINOR("Minor", Arrays.asList(MAJOR_SECOND, MINOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MINOR_SIXTH, MINOR_SEVENTH)),
+LOCRIAN("Locrian", Arrays.asList(MINOR_SECOND, MINOR_THIRD, PERFECT_FOURTH, FLAT_FIFTH, MINOR_SIXTH, MINOR_SEVENTH)),
+HARMONIC_MINOR("Harmonic Minor",
+               Arrays.asList(MAJOR_SECOND, MINOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MINOR_SIXTH, MAJOR_SEVENTH)),
+MAJOR_PENATONIC("Major Pentatonic", Arrays.asList(MAJOR_SECOND, MAJOR_THIRD, PERFECT_FIFTH, MAJOR_SIXTH)),
+MINOR_PENATONIC("Minor Pentatonic", Arrays.asList(MINOR_THIRD, PERFECT_FOURTH, PERFECT_FIFTH, MINOR_SEVENTH)),
+BLUES("Blues", Arrays.asList(MINOR_THIRD, PERFECT_FOURTH, AUGMENTED_FOURTH, PERFECT_FIFTH, MINOR_SEVENTH));
+
+private
+final
+String
+prettyName;
+private
+final
+List < Interval > intervals;
+
+ScaleType(String
+prettyName, List < Interval > intervals) {
+    this.prettyName = prettyName;
+this.intervals = Collections.unmodifiableList(intervals);
+}
+
+public
+String
+getPrettyName()
+{
+return prettyName;
+}
+
+public
+List < Interval > getIntervals()
+{
+return intervals;
+}

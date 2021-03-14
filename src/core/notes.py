@@ -1,0 +1,57 @@
+import core.NoteName as NoteName
+from core.Note import Note
+
+
+def note(value):
+    if isinstance(value, str):
+        return note_for_str(value)
+    elif isinstance(value, int):
+        return note_for_int(value)
+    raise Exception("unsupported type")
+
+
+def note_for_str(note_str):
+    root = NoteName.DISABLED
+    modifier = 0
+
+    for c in note_str.strip():
+        if c in ['C', 'D', 'E', 'F', 'G', 'A', 'B']:
+            root = NoteName.by_name[c]
+
+        elif c == '\u266F' or c == '#':
+            modifier = modifier + 1
+
+        elif c == '\u266D' or c == 'b':
+            modifier = modifier - 1
+
+    return Note(root, modifier)
+
+
+def note_for_int(midi_value):
+    base_value = midi_value % 12
+    modifier = 0
+    if base_value in NoteName.by_offset:
+        return Note(NoteName.by_offset[base_value], modifier)
+    else:
+        return Note(NoteName.by_offset[base_value - 1], 1)
+
+
+def notes(type, root):
+    notes = []
+    notes.append(root)
+    for interval in type.intervals():
+        notes.append(note(interval, root))
+    return notes
+
+
+def transpose(interval, root):
+    name = root.getRoot()
+    index = (name.getIndex() + interval.getDiatonicSteps()) % 7
+    new_name = NoteName.notes[index]
+    root_value = root.enharmonic_value(root)
+    new_note_base_value = Note(new_name, 0).enharmonic_value()
+    if new_note_base_value < root_value:
+        new_note_base_value = new_note_base_value + 12
+
+    modifier = interval.offset() - (new_note_base_value - root_value)
+    return Note(new_name, modifier)
