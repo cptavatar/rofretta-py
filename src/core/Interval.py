@@ -1,5 +1,4 @@
 class Interval():
-
     def __init__(self, name, offset, short_name, steps):
         self._name = name
         self._offset = offset

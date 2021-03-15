@@ -1,59 +1,27 @@
 def NoteRelationship():
-    private
-    final
-    Note
-    note;
-    private
-    final
-    Map < Interval, NoteRelationship > intervals = new
-    HashMap <> ();
+    def __init__(self, note):
+        self._note = note
+        self._intervals = {}
 
-    public
-    NoteRelationship(Note
-    note) {
-        this.note = note;
-    }
+    def add(self, interval, relationship):
+        self._intervals[interval] = relationship
 
-    public
-    void
-    add(Interval
-    i, NoteRelationship
-    nr) {
-        intervals.put(i, nr);
-    }
+    def note(self, ):
+        return self._note
 
-    public
-    Note
-    getNote()
-    {
-    return note;
-    }
+    def related_note(self, interval):
+        if interval in self._intervals:
+            return intervals[interval]
+        return None
 
-    public
-    NoteRelationship
-    getRelatedNote(Interval
-    i) {
-    return intervals.get(i);
+    def contains(self, interval):
+        return interval in self._intervals
 
-}
+    def intervals(self):
+        return self._intervals.keys()
 
-public
-boolean
-contains(Interval
-i) {
-return intervals.containsKey(i);
-}
-
-public
-List < Interval > intervals()
-{
-return new
-ArrayList <> (intervals.keySet());
-}
-
-public
-boolean
-containsAll(Collection < Interval > signature)
-{
-return intervals.keySet().containsAll(signature);
-}
+    def contains_all(self, signature):
+        for element in signature:
+            if element not in self._intervals:
+                return False
+        return True

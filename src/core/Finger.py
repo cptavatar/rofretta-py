@@ -15,7 +15,7 @@ LITTLE = Finger(4)
 THUMB = Finger(5)
 
 fingers = [UNKNOWN, INDEX, MIDDLE, RING, LITTLE, THUMB]
-fingers_by_id = {}
+by_id = {}
 
 for finger in fingers:
-    fingers_by_id[finger.id()] = finger
+    by_id[finger.id()] = finger

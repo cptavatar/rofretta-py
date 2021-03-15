@@ -1,5 +1,4 @@
 class Instrument(object):
-
     def __init__(self, name, tunings, max_fret):
         self._name = name
         self._tunings = tunings
@@ -17,5 +16,5 @@ class Instrument(object):
     def max_fret(self):
         return self._max_fret
 
-
 GUITAR_STANDARD = Instrument("Guitar, Standard Tuning", [40, 45, 50, 55, 59, 64], 24)
+

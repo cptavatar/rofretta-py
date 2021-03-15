@@ -1,0 +1,27 @@
+import VoicingType
+import core.notes as notes
+
+
+def identify_partial_voicing(voicing):
+    identified = []
+    for string in voicing.strings():
+        note_num = string.midi_note()
+        if note_num is not None:
+            note = notes.note(note_num)
+            if note is not None:
+                identified.append(note)
+
+
+def catagorize(strings):
+    muted_found = False
+
+    for string in strings:
+        if string.fret() == 0:
+            return VoicingType.OPEN
+        if string.fret() == -1:
+            muted_found = True
+
+    if muted_found:
+        return VoicingType.MOVABLE_SHAPE
+
+    return VoicingType.BAR

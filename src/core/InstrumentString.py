@@ -2,10 +2,8 @@ import Finger
 
 DISABLED = -1
 
-
 class InstrumentString():
     def __init__(self, fret=DISABLED, finger=Finger.UNKNOWN):
-        """ generated source for method __init__ """
         self._fret = fret
         self._finger = finger
 

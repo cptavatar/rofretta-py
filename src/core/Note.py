@@ -1,5 +1,4 @@
 class Note(object):
-
     def __init__(self, note, modifier):
         self._modifier = modifier
         self._root = note

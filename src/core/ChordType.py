@@ -65,14 +65,14 @@ chord_types = [
     NINE_FLAT_FIVE, MAJOR_NINE, NINE_SHARP_ELEVEN, MINOR_NINE_MAJOR_SEVEN, ELEVENTH, MINOR_ELEVEN,
     THIRTEENTH, THIRTEENTH_FLAT_NINE, THIRTEENTH_FLAT_FIVE_FLAT_NINE, MINOR_THIRTEENTH]
 
-types_by_name = {}
-types_by_short_name = {}
-types_by_size = {}
+by_name = {}
+by_short_name = {}
+by_size = {}
 
 for type in chord_types:
-    types_by_name[type.name()] = type
-    types_by_short_name[type.short_name()] = type
+    by_name[type.name()] = type
+    by_short_name[type.short_name()] = type
     size = len(type.intervals())
-    if size not in types_by_size:
-        types_by_size[size] = []
-    types_by_size[size].append(type)
+    if size not in by_size:
+        by_size[size] = []
+    by_size[size].append(type)
