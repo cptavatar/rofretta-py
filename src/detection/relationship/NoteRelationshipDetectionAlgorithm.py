@@ -1,4 +1,6 @@
 import core.voicings as voicings
+from core.Voicing import Voicing
+import RelationshipBuilder as builder
 
 
 class NoteRelationshipDetectionAlgorithm():
@@ -18,21 +20,17 @@ class NoteRelationshipDetectionAlgorithm():
                 distinct_notes.append(note)
 
         relationships = builder.build_note_relationships(distinct_notes)
-        exact_match_sigs = sig_by_size.get(distinct_notes.size() - 1);
+        exact_match_sigs = self._sig_by_size[distinct_notes.size() - 1]
 
-        List < Voicing > matches = new
-        ArrayList <> ();
-        if (exactMatchSigs != null) {
-        for (IntervalSignature sig: exactMatchSigs) {
-        for (NoteRelationship nr: relationships) {
-        if (nr.containsAll(sig.signature())) {
-        matches.add(new Voicing(nr.getNote(), sig.match(), VoicingService.catagorize(voicing.getStrings()), voicing.getStrings(), voicing.getTuning()));
-        }
-        }
-        }
-        }
-        return Optional.of(matches);
-        }
+        matches = []
+        if len(exact_match_sigs) > 0:
+            for sig in exact_match_sigs:
+                for nr in relationships:
+                    if nr.containsAll(sig.signature()):
+                        matches.append(Voicing(nr.getNote(), sig.match(), voicings.catagorize(voicing.getStrings()),
+                                               voicing.getStrings(), voicing.getTuning()))
 
-        def __str__(self):
-            return "NoteRelationshipDetector"
+        return matches
+
+    def __str__(self):
+        return "NoteRelationshipDetector"

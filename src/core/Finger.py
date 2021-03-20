@@ -6,6 +6,10 @@ class Finger():
     def id(self):
         return self._id
 
+    def display_value(self):
+        if self._id > 0:
+            return str(self._id)
+        return ""
 
 UNKNOWN = Finger(-1)
 INDEX = Finger(1)
