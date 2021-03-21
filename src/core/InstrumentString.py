@@ -1,4 +1,4 @@
-import Finger
+import core.Finger as Finger
 
 DISABLED = -1
 

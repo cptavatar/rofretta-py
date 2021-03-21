@@ -2,7 +2,7 @@ import parsing.VoicingParser as VoicingParser
 import core.NoteName as NoteName
 import core.ChordType as ChordType
 import core.Instrument as Instrument
-
+from BaseTest import BaseTest
 
 class TestVoicingParser(BaseTest):
     def test_parse(self):

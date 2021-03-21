@@ -1,4 +1,5 @@
-def UnidentifiedVoicing():
+
+class UnidentifiedVoicing():
     def __init__(self, strings, tuning):
         self._tuning = tuning
         self._strings = strings

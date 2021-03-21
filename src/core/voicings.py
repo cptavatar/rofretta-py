@@ -1,4 +1,4 @@
-import VoicingType
+import core.VoicingType as VoicingType
 import core.notes as notes
 
 

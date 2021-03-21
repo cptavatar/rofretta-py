@@ -1,5 +1,5 @@
 import logging
-import VoicingParser
+import parsing.VoicingParser as VoicingParser
 import core.Instrument as Instrument
 
 logger = logging.getLogger(__name__)
