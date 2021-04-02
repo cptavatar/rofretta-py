@@ -4,27 +4,34 @@ import core.notes as notes
 import core.ChordType as ChordType
 
 class NoteSetSizeDetector():
+    """
+    The algorithm the NoteSetSizeDetector employs is to
+    - gather a set of the distinct notes that are struck
+    - find a set of candidate chords that have set.size notes
+    - brute force check the possible candidates chords using each note of the set as a base,
+    - see if we end up with the result set when we construct.
+"""
 
     def detect(self, voicing):
-        distinct_notes = set(voicings.identify_partial_voicing(voicing).filter(lambda n: n.isDisabled()))
+        identified_notes = voicings.identify_partial_voicing(voicing)
+        distinct_notes = set(filter(lambda n: not n.is_disabled(), identified_notes))
 
         enharmonic_set = set()
         for note in distinct_notes:
             enharmonic_set.add(note.enharmonic_value())
 
-
-        types = ChordType.by_size(len(distinct_notes))
         retval = []
-        if types.isPresent():
-
+        if len(distinct_notes) in ChordType.by_size:
+            types = ChordType.by_size[len(distinct_notes)]
 
             for chord_type in types:
                 for root in distinct_notes:
                     potential_match = set()
                     for note in notes.notes(chord_type, root):
-                        set.add(note.enharmonic_value())
+                        potential_match.add(note.enharmonic_value())
                     if enharmonic_set == potential_match:
-                        candidate = Voicing(root, chord_type, voicings.catagorize(voicing.getStrings()), voicing.getStrings(), voicing.getTuning())
+                        candidate = Voicing(root, chord_type, voicings.catagorize(voicing.strings()), voicing.strings(),
+                                            voicing.instrument())
                         retval.append(candidate)
         return retval
 

@@ -72,7 +72,7 @@ by_size = {}
 for type in chord_types:
     by_name[type.name()] = type
     by_short_name[type.short_name()] = type
-    size = len(type.intervals())
+    size = len(type.intervals()) + 1
     if size not in by_size:
         by_size[size] = []
     by_size[size].append(type)

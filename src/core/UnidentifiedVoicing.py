@@ -1,14 +1,14 @@
 
 class UnidentifiedVoicing():
-    def __init__(self, strings, tuning):
-        self._tuning = tuning
+    def __init__(self, strings, instrument):
+        self._instrument = instrument
         self._strings = strings
 
     def strings(self):
         return self._strings
 
-    def tuning(self):
-        return self._tuning
+    def instrument(self):
+        return self._instrument
 
     def fingering(self, index):
         if index > -1 and index < len(self.strings):
@@ -35,12 +35,10 @@ class UnidentifiedVoicing():
         return self.strings.get(which_string).getFret()
 
     def finger(self, which_string):
-        """ generated source for method getFinger """
-        return self.strings.get(which_string).getFinger()
+        return self.strings[which_string].finger()
 
     def midi_note(self, which_string):
-        """ generated source for method midiNoteforString """
-        string = self.strings.get(which_string)
-        if not string.isDisabled():
-            return string.getFret() + self.getTuning().getStringTunings().get(which_string)
+        string = self.strings()[which_string]
+        if not string.is_disabled():
+            return string.fret() + self._instrument.tunings()[which_string]
         return None

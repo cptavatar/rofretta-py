@@ -5,10 +5,10 @@ class Instrument(object):
         self._max_fret = max_fret
 
     def name(self):
-        self._name
+        return self._name
 
     def tunings(self):
-        self._tunings
+        return self._tunings
 
     def num_strings(self):
         return len(self._tunings)

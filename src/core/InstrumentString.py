@@ -5,7 +5,11 @@ DISABLED = -1
 class InstrumentString():
     def __init__(self, fret=DISABLED, finger=Finger.UNKNOWN):
         self._fret = fret
-        self._finger = finger
+
+        if isinstance(finger, int):
+            self._finger = Finger.by_id[finger]
+        else:
+            self._finger = finger
 
     def fret(self):
         return self._fret

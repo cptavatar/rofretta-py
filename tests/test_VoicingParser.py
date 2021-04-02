@@ -10,8 +10,8 @@ class TestVoicingParser(BaseTest):
 
         assert voicing is not None
 
-        assert ChordType.MAJOR == voicing.getChordType()
-        self.assert_note(voicing.getRoot(), NoteName.C, 0)
+        assert ChordType.MAJOR == voicing.chord_type()
+        self.assert_note(voicing.root(), NoteName.C, 0)
 
         strings = voicing.strings()
         assert 0 == strings[0].fret()
@@ -23,6 +23,6 @@ class TestVoicingParser(BaseTest):
         assert 0 == strings[3].fret()
         assert "" == strings[3].finger().display_value()
         assert 1, strings[4].fret()
-        assert "1", strings[4].finger().display_value()
-        assert 0, strings[5].fret()
-        assert "", strings[5].finger().display_value()
+        assert "1" == strings[4].finger().display_value()
+        assert 0 == strings[5].fret()
+        assert "" == strings[5].finger().display_value()

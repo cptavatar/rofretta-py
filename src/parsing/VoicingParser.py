@@ -3,6 +3,7 @@ import core.voicings as voicings
 from core.Voicing import Voicing
 import core.notes as notes
 import core.ChordType as ChordType
+import core.Finger as Finger
 from core.InstrumentString import InstrumentString
 
 logger = logging.getLogger(__name__)
@@ -12,17 +13,17 @@ def createParser(tuning):
     def parser(line):
         try:
             if line is not None:
-                pieces = line.split("\\s+")
+                pieces = line.split()
                 if len(pieces) != 4:
                     raise Exception(
                         "Should of had a finger, fret, root note,  and core name section. Found length=" + len(pieces));
 
-                frets = parse_ints(pieces[0], tuning.getNumStrings());
-                fingers = parse_ints(pieces[1], tuning.getNumStrings());
+                frets = parse_ints(pieces[0], tuning.num_strings())
+                fingers = parse_ints(pieces[1], tuning.num_strings())
 
                 strings = assemble(frets, fingers, tuning)
                 root = notes.note(pieces[2])
-                chord = ChordType.types_by_short_name[pieces[3]]
+                chord = ChordType.by_short_name[pieces[3]]
                 voicing = voicings.catagorize(strings)
 
                 return Voicing(root, chord, voicing, strings, tuning)
@@ -37,18 +38,18 @@ def createParser(tuning):
 def trimAndFilterComments(line):
     trimmed = line.strip()
 
-    if trimmed.startsWith("#") or "" == trimmed:
+    if trimmed.startswith("#") or "" == trimmed:
         return None
 
     return trimmed
 
 
 def parse(line, tuning):
-    return createParser(tuning).apply(trimAndFilterComments(line));
+    return createParser(tuning)(trimAndFilterComments(line))
 
 
 def parseStringsNoFrets(strings, tuning):
-    return assemble(parse_ints(strings, tuning.getNumStrings()), [], tuning)
+    return assemble(parse_ints(strings, tuning.num_strings()), [], tuning)
 
 
 def parse_ints(strings, size):
@@ -58,13 +59,13 @@ def parse_ints(strings, size):
 
     for c in strings.strip():
         if c == 'x':
-            retval[index] = -1
+            retval.append(-1)
             index = index + 1
             carry_over = False
         elif c in ['!', '|']:
             carry_over = True
         else:
-            retval[index] = int(c)
+            retval.append(int(c))
             if carry_over:
                 retval[index] = retval[index] + 10
             carry_over = False
@@ -75,6 +76,10 @@ def parse_ints(strings, size):
 
 def assemble(frets, fingers, tuning):
     strings = []
-    for i in range(tuning.getNumStrings()):
-        strings.append(InstrumentString(frets[i], fingers[i]));
-    return strings;
+    for i in range(tuning.num_strings()):
+        fret = frets[i]
+        finger = -1
+        if i < len(fingers):
+            finger = fingers[i]
+        strings.append(InstrumentString(fret, finger))
+    return strings

@@ -2,10 +2,10 @@ from core.UnidentifiedVoicing import UnidentifiedVoicing
 
 class Voicing(UnidentifiedVoicing):
 
-    def __init__(self, root, chord, type, strings, tuning):
-        super().__init__(tuning, strings)
+    def __init__(self, root, chord_type, type, strings, tuning):
+        super().__init__(strings, tuning)
         self._root = root
-        self._chord = chord
+        self._chord_type = chord_type
         self._type = type
 
     def type(self):
@@ -15,4 +15,4 @@ class Voicing(UnidentifiedVoicing):
         return self._root
 
     def chord_type(self):
-        return self.chord_type
+        return self._chord_type

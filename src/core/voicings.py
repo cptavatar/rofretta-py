@@ -4,12 +4,13 @@ import core.notes as notes
 
 def identify_partial_voicing(voicing):
     identified = []
-    for string in voicing.strings():
-        note_num = string.midi_note()
+    for string in range(len(voicing.strings())):
+        note_num = voicing.midi_note(string)
         if note_num is not None:
             note = notes.note(note_num)
             if note is not None:
                 identified.append(note)
+    return identified
 
 
 def catagorize(strings):
