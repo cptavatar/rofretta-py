@@ -1,4 +1,4 @@
-class Note(object):
+class Note:
     def __init__(self, note, modifier):
         self._modifier = modifier
         self._root = note
@@ -44,8 +44,7 @@ class Note(object):
     def __eq__(self, other):
         if isinstance(other, self.__class__):
             return self._root == other.root() and self._modifier == other.modifier() and self._offset == other.offset()
-        else:
-            return False
+        return False
 
     def __ne__(self, other):
         return not self.__eq__(other)

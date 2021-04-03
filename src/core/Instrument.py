@@ -1,4 +1,4 @@
-class Instrument(object):
+class Instrument:
     def __init__(self, name, tunings, max_fret):
         self._name = name
         self._tunings = tunings

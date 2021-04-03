@@ -2,7 +2,7 @@ from core.ChordType import ChordType
 from detection.relationship.BasicChordSignature import BasicChordSignature
 
 
-def chordIntervals():
+def chord_intervals():
     sigs = []
     for chord_type in ChordType:
         bcs = BasicChordSignature(chord_type)
@@ -11,5 +11,5 @@ def chordIntervals():
     return sigs
 
 
-def allIntervals():
-    return chordIntervals()
+def all_intervals():
+    return chord_intervals()

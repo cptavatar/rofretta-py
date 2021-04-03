@@ -7,7 +7,7 @@ from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelati
 
 
 def test_interval_sort_detector_simple():
-    detector = VoicingDetector(NoteRelationshipDetectionAlgorithm(IntervalSignatureBuilder.allIntervals()))
+    detector = VoicingDetector(NoteRelationshipDetectionAlgorithm(IntervalSignatureBuilder.all_intervals()))
 
     retval = detector.detect("x00232")
     assert 1 == len(retval)

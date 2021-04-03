@@ -1,4 +1,4 @@
-class NoteRelationship():
+class NoteRelationship:
     def __init__(self, note):
         self._note = note
         self._intervals = {}
@@ -11,7 +11,7 @@ class NoteRelationship():
 
     def related_note(self, interval):
         if interval in self._intervals:
-            return intervals[interval]
+            return self._intervals[interval]
         return None
 
     def contains(self, interval):

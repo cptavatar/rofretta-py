@@ -3,11 +3,11 @@ from core.UnidentifiedVoicing import UnidentifiedVoicing
 
 class Voicing(UnidentifiedVoicing):
 
-    def __init__(self, root, chord_type, type, strings, tuning):
+    def __init__(self, root, chord_type, voicing_type, strings, tuning):
         super().__init__(strings, tuning)
         self._root = root
         self._chord_type = chord_type
-        self._type = type
+        self._type = voicing_type
 
     def type(self):
         return self._type

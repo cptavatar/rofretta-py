@@ -1,7 +1,7 @@
 import logging
 
 import core.Instrument as Instrument
-import parsing.VoicingParser as VoicingParser
+import parsing.voicing_parser as VoicingParser
 
 logger = logging.getLogger(__name__)
 
@@ -11,9 +11,9 @@ def parseFile(file):
 
     try:
         f = open(file, "r")
-        parser = VoicingParser.createParser(Instrument.GUITAR_STANDARD)
+        parser = VoicingParser.create_parser(Instrument.GUITAR_STANDARD)
         for line in f:
-            line = VoicingParser.trimAndFilterComments(line)
+            line = VoicingParser.clean_line(line)
             if line is not None:
                 voicing = parser(line)
                 if voicing is not None:

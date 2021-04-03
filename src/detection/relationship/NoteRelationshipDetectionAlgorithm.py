@@ -3,7 +3,7 @@ import detection.relationship.RelationshipBuilder as builder
 from core.Voicing import Voicing
 
 
-class NoteRelationshipDetectionAlgorithm():
+class NoteRelationshipDetectionAlgorithm:
 
     def __init__(self, signatures):
         self._sig_by_size = {}

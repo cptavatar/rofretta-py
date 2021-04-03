@@ -3,7 +3,7 @@ from core.Finger import Finger
 DISABLED = -1
 
 
-class InstrumentString():
+class InstrumentString:
     def __init__(self, fret=DISABLED, finger=Finger.UNKNOWN):
         self._fret = fret
 
@@ -24,8 +24,7 @@ class InstrumentString():
     def __eq__(self, other):
         if isinstance(other, self.__class__):
             return self.finger == other.finger() and self._fret == other.fret()
-        else:
-            return False
+        return False
 
     def __ne__(self, other):
         return not self.__eq__(other)

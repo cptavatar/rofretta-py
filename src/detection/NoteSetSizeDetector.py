@@ -4,7 +4,7 @@ from core.ChordType import ChordType
 from core.Voicing import Voicing
 
 
-class NoteSetSizeDetector():
+class NoteSetSizeDetector:
     """
     The algorithm the NoteSetSizeDetector employs is to
     - gather a set of the distinct notes that are struck

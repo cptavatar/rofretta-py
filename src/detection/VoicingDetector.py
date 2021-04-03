@@ -1,10 +1,10 @@
 import core.Instrument as Instrument
-import parsing.VoicingParser as VoicingParser
+import parsing.voicing_parser as VoicingParser
 from core.UnidentifiedVoicing import UnidentifiedVoicing
 from detection.NoteSetSizeDetector import NoteSetSizeDetector
 
 
-class VoicingDetector(object):
+class VoicingDetector:
 
     def __init__(self, algorithm=NoteSetSizeDetector()):
         self._algorithm = algorithm
@@ -12,7 +12,7 @@ class VoicingDetector(object):
     def detect(self, input):
         voicing = input
         if isinstance(input, str):
-            voicing = UnidentifiedVoicing(VoicingParser.parseStringsNoFrets(input, Instrument.GUITAR_STANDARD),
+            voicing = UnidentifiedVoicing(VoicingParser.parse_strings_no_frets(input, Instrument.GUITAR_STANDARD),
                                           Instrument.GUITAR_STANDARD)
         return self._algorithm.detect(voicing)
 

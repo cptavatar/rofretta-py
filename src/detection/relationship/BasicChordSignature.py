@@ -1,7 +1,7 @@
 from core.Interval import Interval
 
 
-class BasicChordSignature():
+class BasicChordSignature:
 
     def __init__(self, chord_type):
         self._type = chord_type

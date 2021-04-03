@@ -9,14 +9,14 @@ from core.Voicing import Voicing
 logger = logging.getLogger(__name__)
 
 
-def createParser(tuning):
+def create_parser(tuning):
     def parser(line):
         try:
             if line is not None:
                 pieces = line.split()
                 if len(pieces) != 4:
                     raise Exception(
-                        "Should of had a finger, fret, root note,  and core name section. Found length=" + len(pieces));
+                        f"Should of had a finger, fret, root note,  and core name section. Found length={len(pieces)}")
 
                 frets = parse_ints(pieces[0], tuning.num_strings())
                 fingers = parse_ints(pieces[1], tuning.num_strings())
@@ -35,7 +35,7 @@ def createParser(tuning):
     return parser
 
 
-def trimAndFilterComments(line):
+def clean_line(line):
     trimmed = line.strip()
 
     if trimmed.startswith("#") or "" == trimmed:
@@ -45,10 +45,10 @@ def trimAndFilterComments(line):
 
 
 def parse(line, tuning):
-    return createParser(tuning)(trimAndFilterComments(line))
+    return create_parser(tuning)(clean_line(line))
 
 
-def parseStringsNoFrets(strings, tuning):
+def parse_strings_no_frets(strings, tuning):
     return assemble(parse_ints(strings, tuning.num_strings()), [], tuning)
 
 

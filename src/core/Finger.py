@@ -15,10 +15,10 @@ class Finger(IntEnum):
         return ""
 
     @classmethod
-    def by_id(cls, id):
-        if id in finger_by_id:
-            return finger_by_id[id]
-        raise Exception(f"Unknown finger id {id}")
+    def by_id(cls, value):
+        if value in finger_by_id:
+            return finger_by_id[value]
+        raise Exception(f"Unknown finger id {value}")
 
 
 finger_by_id = {}
