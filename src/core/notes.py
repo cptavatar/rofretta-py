@@ -1,4 +1,4 @@
-import core.Interval as Interval
+from core.Interval import Interval
 from core.Note import Note
 from core.NoteName import NoteName
 
@@ -68,4 +68,4 @@ def interval_between(start, end):
     end_offset = end.offset()
     if start_offset > end_offset:
         end_offset = end_offset + 12
-    return Interval.by_size[end_offset - start_offset]
+    return Interval.by_size(end_offset - start_offset)

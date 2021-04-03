@@ -1,4 +1,4 @@
-import core.Interval as Interval
+from core.Interval import Interval
 
 
 class BasicChordSignature():
@@ -8,7 +8,7 @@ class BasicChordSignature():
         self._intervals = []
         for interval in chord_type.intervals():
             if interval.offset() > 12:
-                self._intervals.append(Interval.by_size[interval.offset() - 12])
+                self._intervals.append(Interval.by_size(interval.offset() - 12))
             else:
                 self._intervals.append(interval)
 
