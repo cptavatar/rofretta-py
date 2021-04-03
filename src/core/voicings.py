@@ -1,5 +1,5 @@
-import core.VoicingType as VoicingType
 import core.notes as notes
+from core.VoicingType import VoicingType
 
 
 def identify_partial_voicing(voicing):
