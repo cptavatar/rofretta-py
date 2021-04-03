@@ -1,12 +1,12 @@
-import parsing.VoicingParser as VoicingParser
-import core.NoteName as NoteName
 import core.ChordType as ChordType
 import core.Instrument as Instrument
+import core.NoteName as NoteName
+import parsing.VoicingParser as VoicingParser
 import test_base
 
 
 def test_parse():
-    voicing = VoicingParser.parse("032010 x32x1x C maj", Instrument.GUITAR_STANDARD);
+    voicing = VoicingParser.parse("032010 x32x1x C maj", Instrument.GUITAR_STANDARD)
 
     assert voicing is not None
 

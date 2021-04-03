@@ -1,5 +1,5 @@
-from detection.relationship.NoteRelationship import NoteRelationship
 import core.notes as notes
+from detection.relationship.NoteRelationship import NoteRelationship
 
 
 def build_note_relationships(note_set):
@@ -11,6 +11,6 @@ def build_note_relationships(note_set):
         note = relationship.note()
         for comparison in note_set:
             if note != comparison:
-                relationship.add(notes.interval_between(note, comparison), note_map.get(comparison));
+                relationship.add(notes.interval_between(note, comparison), note_map.get(comparison))
 
     return note_map.values()

@@ -1,10 +1,9 @@
-import core.notes as notes
-import core.NoteName as NoteName
-from core.Note import Note
 import core.ChordType as ChordType
 import core.Interval as Interval
-
+import core.NoteName as NoteName
+import core.notes as notes
 import test_base
+from core.Note import Note
 
 
 def test_note_by_string():

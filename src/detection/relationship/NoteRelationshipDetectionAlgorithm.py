@@ -1,6 +1,6 @@
 import core.voicings as voicings
-from core.Voicing import Voicing
 import detection.relationship.RelationshipBuilder as builder
+from core.Voicing import Voicing
 
 
 class NoteRelationshipDetectionAlgorithm():

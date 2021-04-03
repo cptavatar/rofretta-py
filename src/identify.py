@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-from detection.VoicingDetector import VoicingDetector
 import sys
+
+from detection.VoicingDetector import VoicingDetector
 
 print(VoicingDetector().detect(sys.argv[1]))

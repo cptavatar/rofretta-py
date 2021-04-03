@@ -1,4 +1,3 @@
-
 class Chord:
     def __init__(self, type, root):
         self._type = type

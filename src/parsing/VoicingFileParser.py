@@ -1,6 +1,7 @@
 import logging
-import parsing.VoicingParser as VoicingParser
+
 import core.Instrument as Instrument
+import parsing.VoicingParser as VoicingParser
 
 logger = logging.getLogger(__name__)
 
@@ -19,6 +20,6 @@ def parseFile(file):
                     voicings.append(voicing)
 
     except Exception as ex:
-        logger.error("Error processing voicing file", ex);
+        logger.error("Error processing voicing file", ex)
 
     return voicings

@@ -1,4 +1,3 @@
-
 class UnidentifiedVoicing():
     def __init__(self, strings, instrument):
         self._instrument = instrument

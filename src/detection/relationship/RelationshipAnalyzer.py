@@ -1,9 +1,8 @@
-
+import RelationshipBuilder as builder
+import core.ChordType as ChordType
 import core.Note as Note
 import core.NoteName as NoteName
-import core.ChordType as ChordType
 import core.notes as notes
-import RelationshipBuilder as builder
 
 
 def main():

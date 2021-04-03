@@ -1,10 +1,10 @@
 import logging
-import core.voicings as voicings
-from core.Voicing import Voicing
-import core.notes as notes
+
 import core.ChordType as ChordType
-import core.Finger as Finger
+import core.notes as notes
+import core.voicings as voicings
 from core.InstrumentString import InstrumentString
+from core.Voicing import Voicing
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ def createParser(tuning):
                 return Voicing(root, chord, voicing, strings, tuning)
 
         except Exception as e:
-            logger.debug("Error parsing line {} ", line, e);
+            logger.debug("Error parsing line {} ", line, e)
             return None
 
     return parser

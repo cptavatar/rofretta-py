@@ -1,8 +1,9 @@
 import pytest
-from detection.VoicingDetector import VoicingDetector
+
 import core.ChordType as ChordType
 import core.NoteName as NoteName
 import test_base
+from detection.VoicingDetector import VoicingDetector
 
 
 @pytest.mark.parametrize("voicing,type, root,offset", [

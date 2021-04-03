@@ -1,7 +1,7 @@
-from detection.NoteSetSizeDetector import NoteSetSizeDetector
-from core.UnidentifiedVoicing import UnidentifiedVoicing
-import parsing.VoicingParser as VoicingParser
 import core.Instrument as Instrument
+import parsing.VoicingParser as VoicingParser
+from core.UnidentifiedVoicing import UnidentifiedVoicing
+from detection.NoteSetSizeDetector import NoteSetSizeDetector
 
 
 class VoicingDetector(object):

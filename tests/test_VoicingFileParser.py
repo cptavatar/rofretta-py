@@ -1,7 +1,7 @@
+import core.ChordType as ChordType
+import core.NoteName as NoteName
 import parsing.VoicingFileParser as VoicingFileParser
 import test_base
-import core.NoteName as NoteName
-import core.ChordType as ChordType
 
 
 def test_parse_file():

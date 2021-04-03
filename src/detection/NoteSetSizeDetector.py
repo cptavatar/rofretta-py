@@ -1,7 +1,8 @@
-from core.Voicing import Voicing
-import core.voicings as voicings
-import core.notes as notes
 import core.ChordType as ChordType
+import core.notes as notes
+import core.voicings as voicings
+from core.Voicing import Voicing
+
 
 class NoteSetSizeDetector():
     """
@@ -35,5 +36,5 @@ class NoteSetSizeDetector():
                         retval.append(candidate)
         return retval
 
-    def __str__():
+    def __str__(self):
         return "NoteSetSizeDetector"

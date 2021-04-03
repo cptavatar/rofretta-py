@@ -1,6 +1,6 @@
+import core.Interval as Interval
 import core.NoteName as NoteName
 from core.Note import Note
-import core.Interval as Interval
 
 
 def note(value):
@@ -57,6 +57,7 @@ def transpose(interval, root):
     modifier = interval.offset() - (new_note_base_value - root_value)
     return Note(new_name, modifier)
 
+
 def interval_between(start, end):
     if start.is_disabled() or end.is_disabled():
         raise Exception("Cannot determine interval of disable note")
@@ -67,4 +68,3 @@ def interval_between(start, end):
     if start_offset > end_offset:
         end_offset = end_offset + 12
     return Interval.by_size[end_offset - start_offset]
-

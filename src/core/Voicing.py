@@ -1,5 +1,6 @@
 from core.UnidentifiedVoicing import UnidentifiedVoicing
 
+
 class Voicing(UnidentifiedVoicing):
 
     def __init__(self, root, chord_type, type, strings, tuning):

@@ -1,9 +1,9 @@
-from detection.VoicingDetector import VoicingDetector
-from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelationshipDetectionAlgorithm
-import detection.relationship.IntervalSigatureBuilder as IntervalSignatureBuilder
 import core.ChordType as ChordType
 import core.NoteName as NoteName
+import detection.relationship.IntervalSigatureBuilder as IntervalSignatureBuilder
 import test_base
+from detection.VoicingDetector import VoicingDetector
+from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelationshipDetectionAlgorithm
 
 
 def test_interval_sort_detector_simple():

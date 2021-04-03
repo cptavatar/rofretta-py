@@ -1,25 +1,26 @@
-class Finger():
+from enum import IntEnum
 
-    def __init__(self, id):
-        self._id = id
 
-    def id(self):
-        return self._id
+class Finger(IntEnum):
+    UNKNOWN = -1
+    INDEX = 1
+    MIDDLE = 2
+    RING = 3
+    LITTLE = 4
+    THUMB = 5
 
     def display_value(self):
-        if self._id > 0:
-            return str(self._id)
+        if self.value > 0:
+            return str(self.value)
         return ""
 
-UNKNOWN = Finger(-1)
-INDEX = Finger(1)
-MIDDLE = Finger(2)
-RING = Finger(3)
-LITTLE = Finger(4)
-THUMB = Finger(5)
+    @classmethod
+    def by_id(cls, id):
+        if id in finger_by_id:
+            return finger_by_id[id]
+        raise Exception(f"Unknown finger id {id}")
 
-fingers = [UNKNOWN, INDEX, MIDDLE, RING, LITTLE, THUMB]
-by_id = {}
 
-for finger in fingers:
-    by_id[finger.id()] = finger
+finger_by_id = {}
+for finger in Finger:
+    finger_by_id[finger.value] = finger
