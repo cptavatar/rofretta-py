@@ -3,22 +3,20 @@ from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelati
 import detection.relationship.IntervalSigatureBuilder as IntervalSignatureBuilder
 import core.ChordType as ChordType
 import core.NoteName as NoteName
-from BaseTest import BaseTest
+import test_base
 
 
-class IntervalSortDetectionTest(BaseTest):
+def test_interval_sort_detector_simple():
+    detector = VoicingDetector(NoteRelationshipDetectionAlgorithm(IntervalSignatureBuilder.allIntervals()))
 
-    def detectSimpleOpen(self):
-        detector = VoicingDetector(NoteRelationshipDetectionAlgorithm(IntervalSignatureBuilder.allIntervals()))
+    retval = detector.detect("x00232")
+    assert 1 == len(retval)
+    voicing = retval[0]
+    assert ChordType.MAJOR == voicing.chord_type()
+    test_base.assert_note(voicing.root(), NoteName.D, 0)
 
-        retval = detector.detect("x00232")
-        assert 1 == len(retval)
-        voicing = retval[0]
-        assert ChordType.MAJOR == voicing.getChordType()
-        self.assert_note(voicing.getRoot(), NoteName.D, 0)
-
-        retval = detector.detect("032010")
-        assert 1, len(retval)
-        voicing = retval[0]
-        assert ChordType.MAJOR == voicing.chord_type()
-        self.assert_note(voicing.getRoot(), NoteName.C, 0)
+    retval = detector.detect("032010")
+    assert 1, len(retval)
+    voicing = retval[0]
+    assert ChordType.MAJOR == voicing.chord_type()
+    test_base.assert_note(voicing.root(), NoteName.C, 0)

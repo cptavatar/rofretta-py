@@ -1,4 +1,4 @@
-def NoteRelationship():
+class NoteRelationship():
     def __init__(self, note):
         self._note = note
         self._intervals = {}
@@ -6,7 +6,7 @@ def NoteRelationship():
     def add(self, interval, relationship):
         self._intervals[interval] = relationship
 
-    def note(self, ):
+    def note(self):
         return self._note
 
     def related_note(self, interval):

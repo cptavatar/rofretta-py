@@ -8,27 +8,27 @@ class NoteRelationshipDetectionAlgorithm():
     def __init__(self, signatures):
         self._sig_by_size = {}
         for sig in signatures:
-            size = sig.signature().size()
+            size = len(sig.signature())
             if size not in self._sig_by_size:
                 self._sig_by_size[size] = []
             self._sig_by_size[size].append(sig)
 
     def detect(self, voicing):
-        distinct_notes = []
+        distinct_notes = set()
         for note in voicings.identify_partial_voicing(voicing):
             if not note.is_disabled():
-                distinct_notes.append(note)
+                distinct_notes.add(note)
 
         relationships = builder.build_note_relationships(distinct_notes)
-        exact_match_sigs = self._sig_by_size[distinct_notes.size() - 1]
+        exact_match_sigs = self._sig_by_size[len(distinct_notes) - 1]
 
         matches = []
         if len(exact_match_sigs) > 0:
             for sig in exact_match_sigs:
                 for nr in relationships:
-                    if nr.containsAll(sig.signature()):
-                        matches.append(Voicing(nr.getNote(), sig.match(), voicings.catagorize(voicing.getStrings()),
-                                               voicing.getStrings(), voicing.getTuning()))
+                    if nr.contains_all(sig.signature()):
+                        matches.append(Voicing(nr.note(), sig.match(), voicings.catagorize(voicing.strings()),
+                                               voicing.strings(), voicing.instrument()))
 
         return matches
 
