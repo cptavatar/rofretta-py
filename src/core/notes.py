@@ -1,6 +1,6 @@
 import core.Interval as Interval
-import core.NoteName as NoteName
 from core.Note import Note
+from core.NoteName import NoteName
 
 
 def note(value):
@@ -17,7 +17,7 @@ def note_for_str(note_str):
 
     for c in note_str.strip():
         if c in ['C', 'D', 'E', 'F', 'G', 'A', 'B']:
-            root = NoteName.by_name[c]
+            root = NoteName.by_name(c)
 
         elif c == '\u266F' or c == '#':
             modifier = modifier + 1
@@ -31,10 +31,11 @@ def note_for_str(note_str):
 def note_for_int(midi_value):
     base_value = midi_value % 12
     modifier = 0
-    if base_value in NoteName.by_offset:
-        return Note(NoteName.by_offset[base_value], modifier)
+    name = NoteName.by_offset(base_value)
+    if name is not None:
+        return Note(name, modifier)
     else:
-        return Note(NoteName.by_offset[base_value - 1], 1)
+        return Note(NoteName.by_offset(base_value - 1), 1)
 
 
 def notes(type, root):
@@ -48,7 +49,7 @@ def notes(type, root):
 def transpose(interval, root):
     name = root.root()
     index = (name.index() + interval.steps()) % 7
-    new_name = NoteName.notes[index]
+    new_name = NoteName.by_index(index)
     root_value = root.enharmonic_value()
     new_note_base_value = Note(new_name, 0).enharmonic_value()
     if new_note_base_value < root_value:

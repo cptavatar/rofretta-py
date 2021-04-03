@@ -1,8 +1,8 @@
 import core.Instrument as Instrument
-import core.NoteName as NoteName
 import parsing.VoicingParser as VoicingParser
 import test_base
 from core.ChordType import ChordType
+from core.NoteName import NoteName
 
 
 def test_parse():

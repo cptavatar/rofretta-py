@@ -1,8 +1,8 @@
 import pytest
 
-import core.NoteName as NoteName
 import test_base
 from core.ChordType import ChordType
+from core.NoteName import NoteName
 from detection.VoicingDetector import VoicingDetector
 
 
