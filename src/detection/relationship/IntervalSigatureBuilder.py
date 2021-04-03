@@ -1,10 +1,10 @@
-import core.ChordType as ChordType
+from core.ChordType import ChordType
 from detection.relationship.BasicChordSignature import BasicChordSignature
 
 
 def chordIntervals():
     sigs = []
-    for chord_type in ChordType.by_name.values():
+    for chord_type in ChordType:
         bcs = BasicChordSignature(chord_type)
         sigs.append(bcs)
 

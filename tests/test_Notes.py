@@ -1,8 +1,8 @@
-import core.ChordType as ChordType
 import core.Interval as Interval
 import core.NoteName as NoteName
 import core.notes as notes
 import test_base
+from core.ChordType import ChordType
 from core.Note import Note
 
 

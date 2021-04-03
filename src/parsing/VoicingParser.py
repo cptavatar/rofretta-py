@@ -1,8 +1,8 @@
 import logging
 
-import core.ChordType as ChordType
 import core.notes as notes
 import core.voicings as voicings
+from core.ChordType import ChordType
 from core.InstrumentString import InstrumentString
 from core.Voicing import Voicing
 
@@ -23,7 +23,7 @@ def createParser(tuning):
 
                 strings = assemble(frets, fingers, tuning)
                 root = notes.note(pieces[2])
-                chord = ChordType.by_short_name[pieces[3]]
+                chord = ChordType.by_short_name(pieces[3])
                 voicing = voicings.catagorize(strings)
 
                 return Voicing(root, chord, voicing, strings, tuning)

@@ -1,6 +1,6 @@
-import core.ChordType as ChordType
 import core.notes as notes
 import core.voicings as voicings
+from core.ChordType import ChordType
 from core.Voicing import Voicing
 
 
@@ -22,9 +22,9 @@ class NoteSetSizeDetector():
             enharmonic_set.add(note.enharmonic_value())
 
         retval = []
-        if len(distinct_notes) in ChordType.by_size:
-            types = ChordType.by_size[len(distinct_notes)]
 
+        types = ChordType.by_size(len(distinct_notes))
+        if types is not None:
             for chord_type in types:
                 for root in distinct_notes:
                     potential_match = set()

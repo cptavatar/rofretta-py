@@ -1,7 +1,7 @@
-import core.ChordType as ChordType
 import core.NoteName as NoteName
 import detection.relationship.IntervalSigatureBuilder as IntervalSignatureBuilder
 import test_base
+from core.ChordType import ChordType
 from detection.VoicingDetector import VoicingDetector
 from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelationshipDetectionAlgorithm
 
