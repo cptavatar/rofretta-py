@@ -1,8 +1,8 @@
-import core.Instrument as Instrument
-import parsing.voicing_parser as VoicingParser
+import rofretta.core.instrument as Instrument
+import rofretta.parsing.voicing_parser as VoicingParser
 import test_base
-from core.ChordType import ChordType
-from core.NoteName import NoteName
+from rofretta.core.chord_type import ChordType
+from rofretta.core.note_name import NoteName
 
 
 def test_parse():

@@ -1,5 +1,5 @@
-import core.notes as notes
-from core.VoicingType import VoicingType
+import rofretta.core.notes as notes
+from rofretta.core.voicing_type import VoicingType
 
 
 def identify_partial_voicing(voicing):

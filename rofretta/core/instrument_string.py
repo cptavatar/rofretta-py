@@ -1,4 +1,4 @@
-from core.Finger import Finger
+from rofretta.core.finger import Finger
 
 DISABLED = -1
 
@@ -23,7 +23,7 @@ class InstrumentString:
 
     def __eq__(self, other):
         if isinstance(other, self.__class__):
-            return self.finger == other.finger() and self._fret == other.fret()
+            return self._finger == other.finger() and self._fret == other.fret()
         return False
 
     def __ne__(self, other):

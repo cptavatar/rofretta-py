@@ -1,9 +1,9 @@
-import detection.relationship.IntervalSigatureBuilder as IntervalSignatureBuilder
+import rofretta.detection.relationship.interval_signature_builder as IntervalSignatureBuilder
 import test_base
-from core.ChordType import ChordType
-from core.NoteName import NoteName
-from detection.VoicingDetector import VoicingDetector
-from detection.relationship.NoteRelationshipDetectionAlgorithm import NoteRelationshipDetectionAlgorithm
+from rofretta.core.chord_type import ChordType
+from rofretta.core.note_name import NoteName
+from rofretta.detection.voicing_detector import VoicingDetector
+from rofretta.detection.relationship.note_relationship_detector import NoteRelationshipDetectionAlgorithm
 
 
 def test_interval_sort_detector_simple():

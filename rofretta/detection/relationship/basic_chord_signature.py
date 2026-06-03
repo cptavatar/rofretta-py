@@ -1,8 +1,7 @@
-from core.Interval import Interval
+from rofretta.core.interval import Interval
 
 
 class BasicChordSignature:
-
     def __init__(self, chord_type):
         self._type = chord_type
         self._intervals = []

@@ -1,9 +1,9 @@
-import core.notes as notes
+import rofretta.core.notes as notes
 import test_base
-from core.ChordType import ChordType
-from core.Interval import Interval
-from core.Note import Note
-from core.NoteName import NoteName
+from rofretta.core.chord_type import ChordType
+from rofretta.core.interval import Interval
+from rofretta.core.note import Note
+from rofretta.core.note_name import NoteName
 
 
 def test_note_by_string():

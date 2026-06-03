@@ -1,9 +1,9 @@
 import pytest
 
 import test_base
-from core.ChordType import ChordType
-from core.NoteName import NoteName
-from detection.VoicingDetector import VoicingDetector
+from rofretta.core.chord_type import ChordType
+from rofretta.core.note_name import NoteName
+from rofretta.detection.voicing_detector import VoicingDetector
 
 
 @pytest.mark.parametrize("voicing,chord_type, root,offset", [

@@ -1,8 +1,8 @@
-import RelationshipBuilder as builder
-import core.ChordType as ChordType
-import core.Note as Note
-import core.notes as notes
-from core.NoteName import NoteName
+import rofretta.detection.relationship.relationship_builder as builder
+from rofretta.core.chord_type import ChordType
+import rofretta.core.note as Note
+import rofretta.core.notes as notes
+from rofretta.core.note_name import NoteName
 
 
 def main():

@@ -30,13 +30,13 @@ class Interval(Enum):
     MAJOR_THIRTEENTH = ("Major Thirteenth", 21, "13", 12)
 
     def __init__(self, name, offset, short_name, steps):
-        self._name = name
+        self._friendly_name = name
         self._offset = offset
         self._short_name = short_name
         self._steps = steps
 
-    def name(self):
-        return self._name
+    def friendly_name(self):
+        return self._friendly_name
 
     def offset(self):
         return self._offset

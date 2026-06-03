@@ -1,7 +1,7 @@
 import logging
 
-import core.Instrument as Instrument
-import parsing.voicing_parser as VoicingParser
+import rofretta.core.instrument as Instrument
+import rofretta.parsing.voicing_parser as VoicingParser
 
 logger = logging.getLogger(__name__)
 

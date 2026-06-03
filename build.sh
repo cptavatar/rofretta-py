@@ -1,8 +1,8 @@
 #!/bin/sh
+set -e
 
+# run inside pipenv env
+pipenv  run pytest
+#pipenv run coverage report
 
-#prospector src/
-export PYTHONPATH=$(pwd)/src
-echo $PYTHONPATH
-python3 -m pytest
 

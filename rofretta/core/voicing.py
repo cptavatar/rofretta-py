@@ -1,8 +1,7 @@
-from core.UnidentifiedVoicing import UnidentifiedVoicing
+from rofretta.core.unidentified_voicing import UnidentifiedVoicing
 
 
 class Voicing(UnidentifiedVoicing):
-
     def __init__(self, root, chord_type, voicing_type, strings, tuning):
         super().__init__(strings, tuning)
         self._root = root

@@ -15,19 +15,19 @@ class UnidentifiedVoicing:
         raise Exception("Fingering index out of bounds.")
 
     def finger_display_value(self, index):
-        """ generated source for method getFingerDisplayValue """
+        """generated source for method getFingerDisplayValue"""
         if index > -1 and index < len(self.strings):
             return self.strings.get(index).getFinger().getDisplayValue()
         raise Exception("Fingering index out of bounds.")
 
     def fret_display_value(self, index):
-        """ generated source for method getFretDisplayValue """
+        """generated source for method getFretDisplayValue"""
         if index > -1 and index < len(self.strings):
             return "" + self.strings.get(index).getFret()
         raise Exception("Fingering index out of bounds.")
 
     def fret(self, which_string):
-        """ generated source for method getFret """
+        """generated source for method getFret"""
         return self.strings.get(which_string).getFret()
 
     def finger(self, which_string):

@@ -1,11 +1,11 @@
-import parsing.voicing_file_parser as VoicingFileParser
+import rofretta.parsing.voicing_file_parser as VoicingFileParser
 import test_base
-from core.ChordType import ChordType
-from core.NoteName import NoteName
+from rofretta.core.chord_type import ChordType
+from rofretta.core.note_name import NoteName
 
 
 def test_parse_file():
-    path = "./tests/chords.txt"
+    path = "tests/chords.txt"
     voicings = VoicingFileParser.parseFile(path)
     assert 1 == len(voicings)
     voicing = voicings[0]

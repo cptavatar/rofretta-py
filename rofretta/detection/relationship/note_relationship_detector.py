@@ -1,10 +1,9 @@
-import core.voicings as voicings
-import detection.relationship.RelationshipBuilder as builder
-from core.Voicing import Voicing
+import rofretta.core.voicings as voicings
+import rofretta.detection.relationship.relationship_builder as builder
+from rofretta.core.voicing import Voicing
 
 
 class NoteRelationshipDetectionAlgorithm:
-
     def __init__(self, signatures):
         self._sig_by_size = {}
         for sig in signatures:
@@ -27,8 +26,15 @@ class NoteRelationshipDetectionAlgorithm:
             for sig in exact_match_sigs:
                 for nr in relationships:
                     if nr.contains_all(sig.signature()):
-                        matches.append(Voicing(nr.note(), sig.match(), voicings.catagorize(voicing.strings()),
-                                               voicing.strings(), voicing.instrument()))
+                        matches.append(
+                            Voicing(
+                                nr.note(),
+                                sig.match(),
+                                voicings.catagorize(voicing.strings()),
+                                voicing.strings(),
+                                voicing.instrument(),
+                            )
+                        )
 
         return matches
 

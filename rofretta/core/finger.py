@@ -18,7 +18,7 @@ class Finger(IntEnum):
     def by_id(cls, value):
         if value in finger_by_id:
             return finger_by_id[value]
-        raise Exception(f"Unknown finger id {value}")
+        raise ValueError(f"Unknown finger id {value}")
 
 
 finger_by_id = {}

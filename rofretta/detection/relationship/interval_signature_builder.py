@@ -1,5 +1,5 @@
-from core.ChordType import ChordType
-from detection.relationship.BasicChordSignature import BasicChordSignature
+from rofretta.core.chord_type import ChordType
+from rofretta.detection.relationship.basic_chord_signature import BasicChordSignature
 
 
 def chord_intervals():

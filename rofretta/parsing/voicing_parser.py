@@ -1,10 +1,10 @@
 import logging
 
-import core.notes as notes
-import core.voicings as voicings
-from core.ChordType import ChordType
-from core.InstrumentString import InstrumentString
-from core.Voicing import Voicing
+import rofretta.core.notes as notes
+import rofretta.core.voicings as voicings
+from rofretta.core.chord_type import ChordType
+from rofretta.core.instrument_string import InstrumentString
+from rofretta.core.voicing import Voicing
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +16,8 @@ def create_parser(tuning):
                 pieces = line.split()
                 if len(pieces) != 4:
                     raise Exception(
-                        f"Should of had a finger, fret, root note,  and core name section. Found length={len(pieces)}")
+                        f"Should of had a finger, fret, root note,  and core name section. Found length={len(pieces)}"
+                    )
 
                 frets = parse_ints(pieces[0], tuning.num_strings())
                 fingers = parse_ints(pieces[1], tuning.num_strings())
@@ -58,11 +59,11 @@ def parse_ints(strings, size):
     carry_over = False
 
     for c in strings.strip():
-        if c == 'x':
+        if c == "x":
             retval.append(-1)
             index = index + 1
             carry_over = False
-        elif c in ['!', '|']:
+        elif c in ["!", "|"]:
             carry_over = True
         else:
             retval.append(int(c))

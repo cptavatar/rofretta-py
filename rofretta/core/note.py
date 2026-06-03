@@ -17,7 +17,6 @@ class Note:
         return self._offset
 
     def enharmonic_value(self):
-        """ generated source for method enharmonicValue """
         if self.is_disabled():
             return -1
         calculated_value = self._root.offset() + self.modifier()
@@ -28,6 +27,9 @@ class Note:
         return calculated_value
 
     def __str__(self):
+        if self.is_disabled():
+            return "X"
+
         retval = self._root.name()
         modifier = self._modifier
         while modifier > 0:
@@ -43,7 +45,11 @@ class Note:
 
     def __eq__(self, other):
         if isinstance(other, self.__class__):
-            return self._root == other.root() and self._modifier == other.modifier() and self._offset == other.offset()
+            return (
+                self._root == other.root()
+                and self._modifier == other.modifier()
+                and self._offset == other.offset()
+            )
         return False
 
     def __ne__(self, other):

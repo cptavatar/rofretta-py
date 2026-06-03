@@ -1,14 +1,14 @@
-from core.Interval import Interval
-from core.Note import Note
-from core.NoteName import NoteName
+from rofretta.core.interval import Interval
+from rofretta.core.note import Note
+from rofretta.core.note_name import NoteName
 
 
 def note(value):
     if isinstance(value, str):
         return note_for_str(value)
-    elif isinstance(value, int):
+    if isinstance(value, int):
         return note_for_int(value)
-    raise Exception("unsupported type")
+    raise ValueError("unsupported type")
 
 
 def note_for_str(note_str):
@@ -16,19 +16,21 @@ def note_for_str(note_str):
     modifier = 0
 
     for c in note_str.strip():
-        if c in ['C', 'D', 'E', 'F', 'G', 'A', 'B']:
+        if c in ["C", "D", "E", "F", "G", "A", "B"]:
             root = NoteName.by_name(c)
 
-        elif c == '\u266F' or c == '#':
+        elif c == "\u266F" or c == "#":
             modifier = modifier + 1
 
-        elif c == '\u266D' or c == 'b':
+        elif c == "\u266D" or c == "b":
             modifier = modifier - 1
-
     return Note(root, modifier)
 
 
 def note_for_int(midi_value):
+    if not midi_value:
+        return Note(NoteName.DISABLED, 0)
+
     base_value = midi_value % 12
     modifier = 0
     name = NoteName.by_offset(base_value)
@@ -36,6 +38,14 @@ def note_for_int(midi_value):
         return Note(name, modifier)
     else:
         return Note(NoteName.by_offset(base_value - 1), 1)
+
+
+def notes_for_voicing(voicing):
+    notes = []
+    strings = voicing.strings()
+    for index in range(0, len(strings)):
+        notes.append(note_for_int(voicing.midi_note(index)))
+    return notes
 
 
 def notes(type, root):

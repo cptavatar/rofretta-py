@@ -1,0 +1,19 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+
+[dev-packages]
+pylint = "*"
+coverage = "*"
+prospector = "*"
+pytest = "*"
+black = "*"
+
+[requires]
+python_version = "3.14"
+
+[scripts]
+lint = "prospector -o pylint"

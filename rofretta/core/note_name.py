@@ -2,6 +2,16 @@ from enum import Enum
 
 
 class NoteName(Enum):
+    """
+    Enumeration for the basic note names (A-C) as well as a placeholder
+    that can be used as a type-safe way to communicate a note is disabled
+
+    We store 3 values
+    - where the note is along a scale, for chromatic math
+    - a string, so we can print out our name
+    - where the note is in a list of just names, for diatonic math.
+    """
+
     DISABLED = (-1, "", -1, 0)
     C = (0, "C", 0, 60)
     D = (2, "D", 1, 62)
@@ -34,12 +44,12 @@ class NoteName(Enum):
 
     @classmethod
     def by_index(cls, index):
-        return note_list[index]
+        return ALL_NOTE_NAMES[index]
 
     @classmethod
     def by_name(cls, name):
-        if name in nn_by_name:
-            return nn_by_name[name]
+        if name in NN_BY_NAME:
+            return NN_BY_NAME[name]
         return None
 
     @classmethod
@@ -49,10 +59,18 @@ class NoteName(Enum):
         return None
 
 
-note_list = [NoteName.C, NoteName.D, NoteName.E, NoteName.F, NoteName.G, NoteName.A, NoteName.B]
-nn_by_name = {}
+ALL_NOTE_NAMES = (
+    NoteName.C,
+    NoteName.D,
+    NoteName.E,
+    NoteName.F,
+    NoteName.G,
+    NoteName.A,
+    NoteName.B,
+)
+NN_BY_NAME = {}
 nn_by_offset = {}
 
 for nn in NoteName:
-    nn_by_name[nn.name()] = nn
+    NN_BY_NAME[nn.name()] = nn
     nn_by_offset[nn.offset()] = nn
